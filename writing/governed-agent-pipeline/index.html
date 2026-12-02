@@ -106,6 +106,15 @@
 
     figure svg { width: 100%; height: auto; display: block; }
 
+    figure video {
+        width: 100%;
+        height: auto;
+        display: block;
+        background: var(--bg-raised);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+    }
+
     figcaption {
         font-size: 12px;
         color: var(--text-dim);
@@ -153,6 +162,19 @@
         That is the visible part. Everything below is what had to be in place for it to be
         <strong>safe</strong>.
     </p>
+
+    <figure>
+        <video controls playsinline preload="metadata" width="1920" height="1080"
+               poster="../../static/videos/luffy-demo-poster.jpg"
+               aria-label="Screen recording: a voice note in Discord says Photo Fox, an AI agent opens a pull request, a second AI reviews it as valid and low risk, it merges by itself, and two minutes later the photo on this site is a fox.">
+            <source src="../../static/videos/luffy-demo.mp4" type="video/mp4">
+            <a href="../../static/videos/luffy-demo.mp4">Watch the video (MP4, 53 seconds)</a>
+        </video>
+        <figcaption>
+            The same pipeline on 25 November 2026: &ldquo;Photo Fox&rdquo;, live in 127 seconds.
+            53 s, with sound and captions. Music: wings_of_freedom (Pixabay). Fox photo: Romzig (CC0).
+        </figcaption>
+    </figure>
 
     <h2>Why I built it</h2>
 
