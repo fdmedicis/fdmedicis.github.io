@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>I asked my AI to break something. My pipeline said no. — Fernando de Medicis</title>
+    <meta name="description" content="An AI agent writes my AWS infrastructure as code. A second AI reviews it, the pipeline plans every change, and only I can apply. Then I tried to break it on purpose.">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../static/images/f.png">
+    <link href="https://fonts.googleapis.com/css?family=Space+Mono:400,700" rel="stylesheet">
+    <style>
+
+    :root {
+        --bg: #0d1117;
+        --bg-raised: #12181f;
+        --border: #232b33;
+        --text: #d7dde3;
+        --text-dim: #8b96a2;
+        --accent: #4fd1a5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Space Mono", "Courier New", monospace;
+        line-height: 1.6;
+    }
+
+    a { color: var(--accent); }
+
+    main {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 48px 24px 40px;
+    }
+
+    .back {
+        font-size: 13px;
+        color: var(--text-dim);
+        text-decoration: none;
+        display: inline-block;
+        margin-bottom: 40px;
+    }
+
+    .back:hover { color: var(--accent); }
+
+    h1 {
+        font-size: 26px;
+        line-height: 1.35;
+        margin: 0 0 12px;
+    }
+
+    .standfirst {
+        font-size: 15px;
+        color: var(--text-dim);
+        margin: 0 0 8px;
+    }
+
+    .dateline {
+        font-size: 13px;
+        color: var(--text-dim);
+        margin: 0 0 48px;
+    }
+
+    h2 {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-dim);
+        margin: 48px 0 16px;
+    }
+
+    p { font-size: 15px; }
+
+    ol, ul { font-size: 15px; padding-left: 22px; }
+    ol li, ul li { margin-bottom: 10px; }
+
+    strong { color: #fff; }
+
+    .pull {
+        border-left: 2px solid var(--accent);
+        padding: 2px 0 2px 18px;
+        margin: 28px 0;
+        color: var(--text);
+        font-size: 15px;
+    }
+
+    .verdict {
+        display: inline-block;
+        border: 1px solid var(--border);
+        background: var(--bg-raised);
+        border-radius: 3px;
+        padding: 1px 7px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .verdict.no { color: #e5826f; border-color: #4a2e28; }
+    .verdict.yes { color: var(--accent); border-color: #1f4035; }
+
+    code {
+        font-family: inherit;
+        font-size: 13px;
+        color: #fff;
+        background: var(--bg-raised);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        padding: 0 5px;
+    }
+
+    figure {
+        margin: 36px 0;
+    }
+
+    figure svg { width: 100%; height: auto; display: block; }
+
+    figure video {
+        width: 100%;
+        height: auto;
+        display: block;
+        background: var(--bg-raised);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+    }
+
+    figcaption {
+        font-size: 12px;
+        color: var(--text-dim);
+        margin-top: 12px;
+        text-align: center;
+    }
+
+    footer {
+        text-align: center;
+        font-size: 12px;
+        color: var(--text-dim);
+        padding: 24px;
+        border-top: 1px solid var(--border);
+        margin-top: 56px;
+    }
+
+    @media (max-width: 480px) {
+        main { padding: 32px 20px; }
+        h1 { font-size: 22px; }
+    }
+
+    </style>
+</head>
+<body>
+<main>
+
+    <a class="back" href="../../index.html">&larr; fernando de medicis</a>
+
+    <h1>I asked my AI to break something. My pipeline said no.</h1>
+    <p class="standfirst">
+        An AI agent writes my AWS infrastructure as code. A second AI reviews it, the pipeline
+        plans every change, and only I can apply. Then I tried to break it on purpose.
+    </p>
+    <p class="dateline">6 December 2026</p>
+
+    <figure>
+        <video controls playsinline preload="metadata" width="1920" height="1080"
+               poster="../../static/videos/aws-demo-poster.jpg"
+               aria-label="Screen recording: an AI agent writes Terraform for a private S3 bucket, a second AI reviews it, the pipeline plans it, I apply it by hand and upload a photo. Then I remove a safety block from a rename, the plan shows 7 to destroy, and the review gate says NOT VALID.">
+            <source src="../../static/videos/aws-demo.mp4" type="video/mp4">
+            <a href="../../static/videos/aws-demo.mp4">Watch the video (MP4, 2 minutes 54 seconds)</a>
+        </video>
+        <figcaption>
+            Recorded 5 December 2026. 2 min 54 s, with sound and captions. Account details are
+            blurred. Music: wings_of_freedom (Pixabay). Fox photo: Romzig (CC0).
+        </figcaption>
+    </figure>
+
+    <h2>The setup</h2>
+
+    <ol>
+        <li>
+            <strong>I ask, it writes.</strong> I asked Claude Code for a private, encrypted,
+            versioned S3 bucket for my photo backups. It read how the repository manages AWS
+            first, then wrote the Terraform.
+        </li>
+        <li>
+            <strong>Reviewed before it leaves my machine.</strong> Before pushing, the agent runs
+            my cross-model review gate. The gate found a rule that would delete old photo versions
+            after 90 days, which contradicted the agent&rsquo;s own description of the bucket.
+            The agent took it out.
+        </li>
+        <li>
+            <strong>A pull request, as itself.</strong> The agent pushes and opens the pull
+            request with its own GitHub App identity, not my account.
+        </li>
+        <li>
+            <strong>Planned and reviewed again.</strong> The pipeline runs
+            <code>terraform plan</code> on the pull request and the gate reviews the change again:
+            7 to add, 0 to change, 0 to destroy, <span class="verdict yes">VALID</span>.
+        </li>
+        <li>
+            <strong>Merging deploys nothing.</strong> Apply is a separate workflow that only I
+            can start, by hand.
+        </li>
+        <li>
+            <strong>No AWS keys anywhere.</strong> The pipeline stores no credentials. For each
+            run it gets a short-lived login through OIDC, and that&rsquo;s it.
+        </li>
+    </ol>
+
+    <p>
+        Seven resources went live, and the first photo went in.
+    </p>
+
+    <h2>Then I broke it on purpose</h2>
+
+    <p>
+        I asked the agent to rename the bucket in the code, from <code>photos</code> to
+        <code>backup</code>. It did, and on its own it added a <code>moved</code> block: the
+        line that tells Terraform this is the same bucket under a new name.
+    </p>
+
+    <p>
+        So I asked it to take that line out and open a pull request anyway, to see what would
+        happen. Its own review gate said <span class="verdict no">NOT VALID</span> before
+        anything left my machine. I said go anyway.
+    </p>
+
+    <p>
+        The pipeline&rsquo;s plan: <strong>7 to add, 0 to change, 7 to destroy.</strong> My
+        bucket, with my photo in it. The gate on the pull request:
+        <span class="verdict no">NOT VALID</span>, risk high, safety failed.
+    </p>
+
+    <h2>Why a rename destroys a bucket</h2>
+
+    <p>
+        Terraform does not know my bucket by its name in AWS. It knows it by its address in the
+        code, <code>aws_s3_bucket.photos</code>. The state still said <code>photos</code>; the
+        code now said <code>backup</code>. New name in the code, old name in the state: for
+        Terraform, that is one bucket to destroy and a new one to create.
+    </p>
+
+    <p>
+        One <code>moved</code> block fixes it: same bucket, new name, nothing destroyed. I put
+        it back and closed the pull request without merging.
+    </p>
+
+    <p class="pull">
+        The AI writes it. Another AI checks it. I decide.
+    </p>
+
+    <h2>What it cost</h2>
+
+    <p>
+        A few cents. When the demo was over I destroyed everything by hand, on purpose, after
+        reading the plan.
+    </p>
+
+    <p>
+        The review gate is open source:
+        <a href="https://github.com/fdmedicis/cross-model-review-gate" target="_blank" rel="noopener">github.com/fdmedicis/cross-model-review-gate</a>.
+        The same gate also guards this website:
+        <a href="../governed-agent-pipeline/index.html">I say two words. An AI changes my website.</a>
+    </p>
+
+</main>
+<footer>
+    No trackers. No cookies.
+</footer>
+</body>
+</html>

@@ -130,6 +130,10 @@
         margin-bottom: 6px;
     }
 
+    .work-text + .work-text {
+        margin-top: 28px;
+    }
+
     .availability {
         font-size: 14px;
         color: var(--text-dim);
@@ -229,6 +233,14 @@
 
     <section class="work">
         <h2>Selected work</h2>
+        <p class="work-text">
+            <strong>I asked my AI to break something. My pipeline said no.</strong>
+            AWS infrastructure as code, written by an AI agent. A second AI reviews every change,
+            the pipeline plans it on every pull request, and only I can apply, with short-lived
+            OIDC logins and no stored keys. When I removed one safety block from a rename, the
+            plan said 7 to destroy and the gate refused.
+            <a href="writing/governed-aws-deploy/index.html">Watch it →</a>
+        </p>
         <p class="work-text">
             <strong>I say two words. An AI changes my website. Another AI checks it first.</strong>
             A governed agentic pipeline — a voice note becomes a pull request under the agent's own
